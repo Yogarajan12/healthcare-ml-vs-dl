@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data (see data/README.md)
+extracted_data/
+images/
+*.tsv
+*.zip
+*.data
+
+# Generated artefacts
+*.joblib
+*.pkl
+*.pth
+*.pt
+*.npy
+models/
+results/
+logs/
+cache/
+cv_checkpoints/
+hparam_results/
+flagged/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Synthetic toy data is committed on purpose
+!data_toy/
+!data_toy/**
+*.egg-info/

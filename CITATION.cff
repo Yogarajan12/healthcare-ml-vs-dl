@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "From Diagnosis to Patient Experience: Evaluating Statistical Machine Learning and Deep Learning Models in Healthcare AI"
+type: software
+authors:
+  - family-names: Sivakumar
+    given-names: Yogarajan
+  - family-names: Phillips
+    given-names: Connor
+  - family-names: Ciuba
+    given-names: Kaitlin
+date-released: 2025-05-31
+license: MIT
+keywords:
+  - healthcare AI
+  - interpretability
+  - heart disease
+  - diabetic retinopathy
+  - sentiment analysis
+  - SHAP
+  - Grad-CAM
+  - BERT
+abstract: >-
+  A cross-modal comparison of statistical machine learning and deep learning models on
+  tabular (UCI Heart Disease), imaging (e-ophtha) and text (UCI Drug Reviews) clinical
+  data, assessed on accuracy, interpretability and computational efficiency. Course
+  project for AAI 595 at Stevens Institute of Technology. See the README for a post-hoc
+  audit of the evaluation.

@@ -1,0 +1,10 @@
+# Conda environment for the notebooks (matches the original Deepnote setup).
+# For the src/ pipelines only, `pip install -r requirements.txt` is enough.
+name: healthcare-ml-vs-dl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements-notebooks.txt
