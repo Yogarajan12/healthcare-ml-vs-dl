@@ -129,7 +129,8 @@ Thanks to Professor Hao Wang for guidance throughout AAI 595.
             and Deep Learning Models in Healthcare AI},
   author = {Sivakumar, Yogarajan and Phillips, Connor and Ciuba, Kaitlin},
   year   = {2025},
-  note   = {Course project, AAI 595, Stevens Institute of Technology}
+  note   = {Course project, AAI 595, Stevens Institute of Technology},
+  url    = {https://github.com/Yogarajan12/healthcare-ml-vs-dl}
 }
 ```
 
