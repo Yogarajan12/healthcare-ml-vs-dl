@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthai"
+version = "0.1.0"
+description = "Leak-free reference pipelines for a statistical-ML vs. deep-learning comparison on clinical tabular, imaging and text data"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Yogarajan Sivakumar" },
+  { name = "Connor Phillips" },
+  { name = "Kaitlin Ciuba" },
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

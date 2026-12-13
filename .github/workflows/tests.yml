@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Unit tests on synthetic data
+        run: pytest -q
+      - name: Smoke-run the scripts on synthetic data
+        run: |
+          python scripts/01_heart_disease_lr_vs_mlp.py --data data_toy/heart_toy.data --n-boot 100
+          python scripts/02_eophtha_index_and_split.py --root data_toy/eophtha
+          python scripts/03_drug_reviews_lr.py --train data_toy/drug_train_toy.tsv --test data_toy/drug_test_toy.tsv --n-boot 100
