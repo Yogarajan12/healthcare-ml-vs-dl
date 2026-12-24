@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%20notebooks%20%7C%203.12%2B%20src-3776ab)](requirements.txt)
 
-The project compares a transparent statistical model with a deep model on public heart-disease records, retinal fundus photographs and patient drug reviews, judging each pair on accuracy, interpretability and computational cost. The linear models came within a few points of the deep models at a small fraction of the compute. A later audit by the authors found leakage that invalidates the reported imaging and text test metrics, so this repository also includes corrected, tested pipelines for a clean rerun.
+The project compares a transparent statistical model with a deep model on public heart-disease records, retinal fundus photographs and patient drug reviews, judging each pair on accuracy, interpretability and computational cost. The original report observed small performance differences and large compute differences. A later audit found issues affecting all three comparisons, including leakage that invalidates imaging and text test metrics. Corrected reference pipelines are included; real-data reruns are pending.
 
 <p align="center"><img src="assets/overview.png" width="92%" alt="Study design: one statistical and one deep model per modality, compared on accuracy, interpretability and efficiency"></p>
 
@@ -47,9 +47,9 @@ Headline numbers from the course report. The flags refer to the audit below. Bol
 
 † Computed from hard predictions, not probabilities (A2).
 
-The efficiency gap is the most robust finding and does not depend on the leaks. Linear models predict in about 0.001–0.01 ms per sample and take less than 1 MB. The CNN takes about 1 ms per image and 196 MB, and the BERT model about 20 ms per review and 418 MB.
+The historical efficiency measurements are informative for these implementations, but do not establish comparative predictive performance under a clean evaluation protocol. Linear models predict in about 0.001–0.01 ms per sample and take less than 1 MB. The CNN takes about 1 ms per image and 196 MB, and the BERT model about 20 ms per review and 418 MB.
 
-The tabular comparison is directionally sound but rests on a 303-patient dataset with no confidence intervals. On a test set of 61–76 patients, a 1-point accuracy gap is well inside sampling noise. The results do not show that either model would transfer to another hospital, and the feature attributions describe what the models learned, not causal risk factors.
+The tabular comparison uses a small 303-patient dataset with inconsistent splits and preprocessing leakage; its apparent performance difference should not be interpreted as a valid comparison. On a test set of 61–76 patients, a 1-point accuracy gap is well inside sampling noise. The results do not show that either model would transfer to another hospital, and the feature attributions describe what the models learned, not causal risk factors.
 
 <p align="center">
   <img src="assets/heart_lr_shap_test.png" width="48%" alt="SHAP summary for Logistic Regression on the heart disease test set">
@@ -67,7 +67,7 @@ The notebooks were re-read in November 2026. Each issue below has an audit note 
 
 **Text.** **C1** ✔ Augmentation rebuilt the training set from all 3,107 training-file reviews, so all 777 "test" reviews were trained on. The grid-searched LR scores 1.00 on them. The official `drugLibTest_raw.tsv` (1,036 reviews) was loaded but never scored. **C2** The model is a BERT-base architecture trained from random initialisation; only the tokenizer is pretrained. Its 156-review test subset also shares a source with the validation set used for early stopping. The "ROME" experiment is a rank-one change to one weight in the classification head. It shows how sensitive the output layer is, not knowledge editing in the sense of Meng et al. (2022).
 
-The EDA, the interpretability tooling, the efficiency measurements and the qualitative error analysis are unaffected. Those include negations, contrastive conjunctions and intensifiers in long reviews.
+The EDA, interpretability tooling, efficiency measurements and qualitative error analysis remain useful historical artifacts, but explanations of models trained on contaminated splits are not evidence of clean generalization. Those include negations, contrastive conjunctions and intensifiers in long reviews.
 
 ## Corrected pipelines
 
